@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="财务数据">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <title>财务数据查询</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <h1>财务数据</h1>
+      <div class="title-actions">
+        <span class="hint-text">近 20 年年度财务</span>
+        <a class="icon-link" href="/setup.html" aria-label="邮箱设置">⚙</a>
+      </div>
+    </div>
+    <nav class="tabs">
+      <a class="tab" href="/">盯盘</a>
+      <a class="tab active" href="/finance.html">财务数据</a>
+    </nav>
+    <div class="search-row">
+      <input id="code-input" class="code-input" inputmode="numeric" maxlength="9"
+             placeholder="输入股票代码，如 601006" autocomplete="off">
+      <button id="search-btn" class="search-btn">查询</button>
+    </div>
+  </header>
+
+  <main id="result-area">
+    <div class="error-card">输入 6 位股票代码开始查询，例如：601006（大秦铁路）、600900（长江电力）</div>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/finance.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "gupiao-dividend-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "实时股价与股息率跟踪 Web 应用（大秦铁路、长江电力、陕西煤业、山东高速、宁波港、中国电信、中国石油），支持股息率阈值邮件/SMS 提醒",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test-alert": "node scripts/test-alert.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "nodemailer": "^6.9.16"
+  }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <title>邮箱配置</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <h1>首次配置</h1>
+      <a class="icon-link" href="/" aria-label="返回">✕</a>
+    </div>
+    <p class="setup-desc">配置邮件提醒的发件邮箱与收件人。保存时会先向收件邮箱发送一封测试邮件，验证通过后配置才生效。</p>
+  </header>
+
+  <main>
+    <form id="setup-form" class="card setup-card">
+      <label class="field">
+        <span>SMTP 服务器</span>
+        <input name="host" type="text" value="smtp.qq.com" placeholder="例如 smtp.qq.com / smtp.163.com">
+      </label>
+      <label class="field">
+        <span>端口</span>
+        <input name="port" type="number" inputmode="numeric" value="465" placeholder="465 或 587">
+      </label>
+      <label class="field">
+        <span>发件邮箱</span>
+        <input name="user" type="email" placeholder="例如 yourname@qq.com" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>SMTP 授权码（不是登录密码）</span>
+        <input name="pass" type="password" placeholder="在邮箱设置中开启 SMTP 后生成" autocomplete="new-password">
+        <small class="field-hint">QQ 邮箱：设置 → 账户 → 开启 SMTP 服务 → 生成授权码</small>
+      </label>
+      <label class="field">
+        <span>收件邮箱（多个用逗号分隔）</span>
+        <input name="to" type="text" placeholder="接收提醒的邮箱" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>管理口令（可选，建议设置）</span>
+        <input name="adminKey" type="password" placeholder="以后修改设置需要输入" autocomplete="new-password">
+        <small class="field-hint">不设置也可以保存，但任何访问到服务器的人都能改邮箱配置</small>
+      </label>
+      <button type="submit" id="save-btn" class="search-btn setup-save">保存并发送测试邮件</button>
+      <div id="setup-result" class="setup-result" hidden></div>
+    </form>
+    <p class="setup-note">配置保存在服务器 <code>.data/settings.json</code>，不会进入代码仓库；授权码仅用于发送提醒邮件。</p>
+  </main>
+
+  <script src="/setup.js"></script>
+</body>
+</html>

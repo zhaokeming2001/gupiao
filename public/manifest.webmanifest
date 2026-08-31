@@ -1,0 +1,18 @@
+{
+  "name": "股息率盯盘",
+  "short_name": "股息盯盘",
+  "description": "实时股价与股息率监控，5%/7%/10% 阈值自动提醒",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f2f7",
+  "theme_color": "#f2f2f7",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

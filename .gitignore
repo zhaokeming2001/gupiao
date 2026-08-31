@@ -1,0 +1,8 @@
+node_modules/
+.data/
+config.js
+.env
+*.log
+.DS_Store
+.npm-cache/
+*.tar.gz
